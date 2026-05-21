@@ -1,0 +1,100 @@
+{
+  "challenges": [
+    {
+      "id": "cicd-001",
+      "version": "2.0",
+      "title": "Pipeline Trigger Events",
+      "difficulty": "easy",
+      "estimatedTime": "4",
+      "description": "CI/CD pipelines can be triggered by many different events.",
+      "prompt": "In a GitHub Actions workflow YAML, which key lists the events that trigger the pipeline (e.g. push, pull_request)?",
+      "answer": ["on", "on:"],
+      "hint": "It's a two-letter top-level YAML key.",
+      "explanation": "The `on:` key in a GitHub Actions workflow file specifies which events (push, pull_request, schedule, etc.) trigger the workflow."
+    },
+    {
+      "id": "cicd-002",
+      "version": "2.0",
+      "title": "Artifact Caching",
+      "difficulty": "medium",
+      "estimatedTime": "6",
+      "description": "Caching dependencies between runs dramatically speeds up pipelines.",
+      "prompt": "Which GitHub Actions action (by github) is commonly used to cache directories like node_modules between pipeline runs?",
+      "answer": ["actions/cache", "actions/cache@v3", "actions/cache@v4"],
+      "hint": "It's a first-party action from the 'actions' org.",
+      "explanation": "`actions/cache` stores and restores directories (keyed by a hash of lock files) so dependency installs are skipped on cache hits."
+    },
+    {
+      "id": "cicd-003",
+      "version": "2.0",
+      "title": "Secrets in Pipelines",
+      "difficulty": "easy",
+      "estimatedTime": "4",
+      "description": "Never hardcode credentials. Pipelines have a secure secrets store.",
+      "prompt": "In GitHub Actions, how do you reference a repository secret named API_KEY inside a workflow step?",
+      "answer": ["${{ secrets.API_KEY }}", "secrets.API_KEY"],
+      "hint": "It uses the `secrets` context.",
+      "explanation": "`${{ secrets.API_KEY }}` safely injects the stored secret at runtime without exposing it in logs."
+    },
+    {
+      "id": "cicd-004",
+      "version": "2.0",
+      "title": "Matrix Builds",
+      "difficulty": "medium",
+      "estimatedTime": "7",
+      "description": "Matrix strategies allow running the same job across multiple configurations.",
+      "prompt": "What YAML key inside a job's `strategy:` block defines the matrix of values (e.g. multiple Node versions)?",
+      "answer": ["matrix"],
+      "hint": "The strategy key has two sub-keys: this one and `fail-fast`.",
+      "explanation": "`strategy.matrix` defines combinations of variables (node-version, os, etc.) across which the job is replicated in parallel."
+    },
+    {
+      "id": "cicd-005",
+      "version": "2.0",
+      "title": "Deployment Environments",
+      "difficulty": "medium",
+      "estimatedTime": "6",
+      "description": "Environment gates add manual approval steps before deploying to production.",
+      "prompt": "In GitHub Actions, which job-level key associates a job with a named deployment environment (e.g. production) for protection rules and secrets?",
+      "answer": ["environment"],
+      "hint": "The key name matches the concept — it's one word.",
+      "explanation": "`environment: production` ties a job to a named environment, enabling required reviewers, wait timers, and environment-scoped secrets."
+    },
+    {
+      "id": "cicd-006",
+      "version": "2.0",
+      "title": "Failing Fast",
+      "difficulty": "easy",
+      "estimatedTime": "3",
+      "description": "By default, a matrix job cancels all sibling jobs when one fails.",
+      "prompt": "Which `strategy` key do you set to `false` to allow ALL matrix jobs to complete even if one fails?",
+      "answer": ["fail-fast"],
+      "hint": "It's a hyphenated key under `strategy:`.",
+      "explanation": "`strategy.fail-fast: false` prevents GitHub Actions from cancelling remaining matrix jobs when one job fails, useful for full test coverage."
+    },
+    {
+      "id": "cicd-007",
+      "version": "2.0",
+      "title": "Reusable Workflows",
+      "difficulty": "hard",
+      "estimatedTime": "10",
+      "description": "Reusable workflows let you define a pipeline once and call it from many other workflows.",
+      "prompt": "What trigger event keyword makes a workflow file callable as a reusable workflow from other workflows?",
+      "answer": ["workflow_call"],
+      "hint": "It starts with 'workflow_' — just like `workflow_dispatch`.",
+      "explanation": "Adding `workflow_call` to the `on:` block makes a workflow reusable. Other workflows call it with `uses: ./.github/workflows/my-reusable.yml`."
+    },
+    {
+      "id": "cicd-008",
+      "version": "2.0",
+      "title": "Concurrency Control",
+      "difficulty": "hard",
+      "estimatedTime": "8",
+      "description": "Concurrency groups prevent duplicate pipeline runs for the same branch.",
+      "prompt": "Which top-level or job-level GitHub Actions key defines a concurrency group to cancel in-progress runs for the same ref?",
+      "answer": ["concurrency"],
+      "hint": "It's a single English word about simultaneity.",
+      "explanation": "`concurrency:` with a `group:` and `cancel-in-progress: true` ensures only one run per branch/PR is active at a time."
+    }
+  ]
+}

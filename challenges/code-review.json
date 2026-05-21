@@ -1,0 +1,88 @@
+{
+  "challenges": [
+    {
+      "id": "review-001",
+      "version": "2.0",
+      "title": "PR Description Essentials",
+      "difficulty": "easy",
+      "estimatedTime": "3",
+      "description": "A great pull request description saves reviewers time and reduces back-and-forth.",
+      "prompt": "What are the three core sections every PR description should include?",
+      "answer": ["what, why, how", "what why how"],
+      "hint": "Think about the change itself, the motivation, and the approach taken.",
+      "explanation": "Every PR description should explain WHAT changed, WHY it was needed, and HOW it was implemented. This gives reviewers full context instantly."
+    },
+    {
+      "id": "review-002",
+      "version": "2.0",
+      "title": "Review Comment Types",
+      "difficulty": "easy",
+      "estimatedTime": "4",
+      "description": "Not all review comments are equal — distinguishing blocking from non-blocking saves time.",
+      "prompt": "What prefix do many teams use to mark a code review comment as non-blocking / optional feedback?",
+      "answer": ["nit", "nit:"],
+      "hint": "It's short for 'nitpick'.",
+      "explanation": "Prefixing comments with 'nit:' signals the comment is a minor style/preference suggestion that shouldn't block the PR from merging."
+    },
+    {
+      "id": "review-003",
+      "version": "2.0",
+      "title": "CODEOWNERS",
+      "difficulty": "medium",
+      "estimatedTime": "5",
+      "description": "CODEOWNERS automates review assignments based on file paths.",
+      "prompt": "In which directory does GitHub look for the CODEOWNERS file by default?",
+      "answer": [".github", ".github/", "root or .github or docs"],
+      "hint": "It's the same hidden directory that holds your workflows.",
+      "explanation": "GitHub checks for CODEOWNERS in the root, `docs/`, or `.github/` directory. The `.github/` location is the most common convention."
+    },
+    {
+      "id": "review-004",
+      "version": "2.0",
+      "title": "Squash vs Merge Commits",
+      "difficulty": "medium",
+      "estimatedTime": "6",
+      "description": "Merge strategies affect how history looks after a PR is closed.",
+      "prompt": "Which merge strategy collapses all PR commits into a single commit on the target branch?",
+      "answer": ["squash", "squash and merge", "squash merge"],
+      "hint": "Think of it as squeezing many into one.",
+      "explanation": "Squash merging combines all feature branch commits into one clean commit, keeping `main` history linear and readable."
+    },
+    {
+      "id": "review-005",
+      "version": "2.0",
+      "title": "Draft Pull Requests",
+      "difficulty": "easy",
+      "estimatedTime": "3",
+      "description": "Draft PRs signal work-in-progress and prevent accidental merges.",
+      "prompt": "What is the primary purpose of marking a pull request as a 'Draft'?",
+      "answer": ["signal work in progress", "wip", "prevent merging", "indicate not ready for review"],
+      "hint": "It's about communicating readiness to your team.",
+      "explanation": "Draft PRs indicate that work is still in progress. They can't be merged until marked ready, and they signal to teammates not to start a full review yet."
+    },
+    {
+      "id": "review-006",
+      "version": "2.0",
+      "title": "Review Checklists",
+      "difficulty": "medium",
+      "estimatedTime": "5",
+      "description": "Consistent review checklists improve code quality across a team.",
+      "prompt": "Where in a GitHub repository can you add a PR template that automatically populates the PR description for all contributors?",
+      "answer": [".github/pull_request_template.md", "pull_request_template.md", ".github/PULL_REQUEST_TEMPLATE.md"],
+      "hint": "It's a Markdown file in the .github directory.",
+      "explanation": "Placing a `pull_request_template.md` in `.github/` causes GitHub to pre-fill every new PR's description with its contents."
+    },
+    {
+      "id": "review-007",
+      "version": "2.0",
+      "title": "Suggested Changes",
+      "difficulty": "hard",
+      "estimatedTime": "7",
+      "description": "GitHub lets reviewers propose exact code edits that authors can apply in one click.",
+      "prompt": "What GitHub review feature allows a reviewer to propose a specific code edit that the PR author can apply with one click?",
+      "answer": ["suggested change", "suggestion", "suggest a change"],
+      "hint": "It's a specific GitHub UI feature in the review comment editor.",
+      "explanation": "Using the 'Suggest a change' button (or ```suggestion code block) in a review comment lets authors apply the exact diff with a single click, reducing friction."
+    }
+  ]
+}

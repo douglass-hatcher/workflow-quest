@@ -1,0 +1,100 @@
+{
+  "challenges": [
+    {
+      "id": "git-001",
+      "version": "2.0",
+      "title": "Stage a File",
+      "difficulty": "easy",
+      "estimatedTime": "3",
+      "description": "The staging area (index) is where you prepare changes before committing them.",
+      "prompt": "What Git command stages ALL modified and new tracked files in the current directory?",
+      "answer": ["git add .", "git add -A", "git add --all"],
+      "hint": "Think of the dot as 'current directory'.",
+      "explanation": "`git add .` stages all changes in the current directory. `git add -A` also removes deleted files from staging."
+    },
+    {
+      "id": "git-002",
+      "version": "2.0",
+      "title": "Create a Branch",
+      "difficulty": "easy",
+      "estimatedTime": "3",
+      "description": "Branches let you work on features in isolation.",
+      "prompt": "Which command creates a new branch called 'feature/login' AND switches to it in one step?",
+      "answer": ["git checkout -b feature/login", "git switch -c feature/login"],
+      "hint": "There are two modern ways — either is accepted.",
+      "explanation": "`git checkout -b <name>` (classic) and `git switch -c <name>` (modern) both create and switch to a new branch."
+    },
+    {
+      "id": "git-003",
+      "version": "2.0",
+      "title": "Undo Last Commit (Keep Changes)",
+      "difficulty": "medium",
+      "estimatedTime": "5",
+      "description": "Sometimes you commit too early and need to go back without losing your work.",
+      "prompt": "Which command undoes the last commit but keeps your changes staged?",
+      "answer": ["git reset --soft HEAD~1", "git reset --soft HEAD^"],
+      "hint": "The '--soft' flag is key here.",
+      "explanation": "`git reset --soft HEAD~1` moves HEAD back one commit while leaving the changes staged and ready to re-commit."
+    },
+    {
+      "id": "git-004",
+      "version": "2.0",
+      "title": "Stash Uncommitted Work",
+      "difficulty": "easy",
+      "estimatedTime": "3",
+      "description": "Need to switch context without committing? Stash saves the day.",
+      "prompt": "What command saves all uncommitted changes to a temporary stack and restores a clean working directory?",
+      "answer": ["git stash", "git stash push"],
+      "hint": "Think of 'stash' as a shelf for your unfinished work.",
+      "explanation": "`git stash` (or `git stash push`) temporarily shelves changes so you can switch branches cleanly."
+    },
+    {
+      "id": "git-005",
+      "version": "2.0",
+      "title": "Rebase vs Merge",
+      "difficulty": "medium",
+      "estimatedTime": "7",
+      "description": "Both integrate changes from one branch into another, but they produce different histories.",
+      "prompt": "What Git command replays your feature branch commits on top of the target branch, creating a linear history?",
+      "answer": ["git rebase", "git rebase main", "git rebase origin/main"],
+      "hint": "It 're-bases' your commits onto another branch.",
+      "explanation": "`git rebase` rewrites commit history by replaying commits on top of another branch, unlike `git merge` which creates a merge commit."
+    },
+    {
+      "id": "git-006",
+      "version": "2.0",
+      "title": "View Commit History Graph",
+      "difficulty": "easy",
+      "estimatedTime": "3",
+      "description": "Visualising the commit graph helps understand branch structure.",
+      "prompt": "Complete the command to show a compact, decorated ASCII branch graph: `git log --oneline --`",
+      "answer": ["graph", "--graph"],
+      "hint": "The flag literally draws a graph.",
+      "explanation": "`git log --oneline --graph` prints a compact, ASCII-art representation of the branch and merge history."
+    },
+    {
+      "id": "git-007",
+      "version": "2.0",
+      "title": "Cherry-Pick a Commit",
+      "difficulty": "hard",
+      "estimatedTime": "8",
+      "description": "Sometimes you only need one specific commit from another branch.",
+      "prompt": "Which command applies a single commit (e.g. abc1234) from another branch onto the current branch?",
+      "answer": ["git cherry-pick abc1234", "git cherry-pick"],
+      "hint": "The command name literally means picking one cherry.",
+      "explanation": "`git cherry-pick <sha>` copies a single commit's changes and applies them as a new commit on the current branch."
+    },
+    {
+      "id": "git-008",
+      "version": "2.0",
+      "title": "Signed Commits",
+      "difficulty": "hard",
+      "estimatedTime": "10",
+      "description": "Verified commits prove authorship using a GPG or SSH key.",
+      "prompt": "What flag must you add to `git commit` to sign the commit with your GPG key?",
+      "answer": ["-S", "--gpg-sign"],
+      "hint": "It's a capital letter flag.",
+      "explanation": "`git commit -S` (or `--gpg-sign`) attaches a GPG signature to the commit, enabling verified badges on GitHub/GitLab."
+    }
+  ]
+}

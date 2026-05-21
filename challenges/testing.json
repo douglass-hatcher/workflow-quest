@@ -1,0 +1,88 @@
+{
+  "challenges": [
+    {
+      "id": "test-001",
+      "version": "2.0",
+      "title": "The Testing Pyramid",
+      "difficulty": "easy",
+      "estimatedTime": "4",
+      "description": "The testing pyramid describes the ideal distribution of test types in a codebase.",
+      "prompt": "In the testing pyramid (bottom to top), what are the three layers in order from most to fewest?",
+      "answer": ["unit, integration, e2e", "unit integration e2e", "unit, integration, end-to-end"],
+      "hint": "Unit tests form the wide base; expensive browser tests sit at the top.",
+      "explanation": "The pyramid: Unit tests (fast, numerous, bottom) → Integration tests (middle) → E2E/UI tests (slow, few, top). More units = faster feedback."
+    },
+    {
+      "id": "test-002",
+      "version": "2.0",
+      "title": "AAA Pattern",
+      "difficulty": "easy",
+      "estimatedTime": "3",
+      "description": "The Arrange-Act-Assert pattern gives every test a clear structure.",
+      "prompt": "What does the second 'A' stand for in the Arrange-Act-Assert (AAA) unit test pattern?",
+      "answer": ["act", "action"],
+      "hint": "It's the part where you call the function under test.",
+      "explanation": "In AAA: Arrange sets up preconditions, Act calls the code under test, and Assert verifies the outcome. 'Act' is the second A."
+    },
+    {
+      "id": "test-003",
+      "version": "2.0",
+      "title": "Mocking vs Stubbing",
+      "difficulty": "medium",
+      "estimatedTime": "6",
+      "description": "Test doubles come in several flavours — understanding the difference prevents misuse.",
+      "prompt": "What is the key difference between a stub and a mock in unit testing?",
+      "answer": ["stubs return values, mocks verify calls", "mocks verify interactions, stubs provide data"],
+      "hint": "One is about providing data; the other is about asserting behaviour.",
+      "explanation": "A stub provides canned responses to calls without caring how many times it's called. A mock also records calls and lets you assert that specific interactions occurred."
+    },
+    {
+      "id": "test-004",
+      "version": "2.0",
+      "title": "Code Coverage Metric",
+      "difficulty": "medium",
+      "estimatedTime": "5",
+      "description": "Coverage metrics help identify untested code paths.",
+      "prompt": "Which coverage type checks that every logical branch (if/else, switch) in the code is exercised by tests?",
+      "answer": ["branch coverage", "branch"],
+      "hint": "Think about if/else paths, not just lines.",
+      "explanation": "Branch coverage ensures every possible branch (true/false of each conditional) is executed by at least one test. Line coverage only checks if a line ran, missing uncovered else branches."
+    },
+    {
+      "id": "test-005",
+      "version": "2.0",
+      "title": "Test-Driven Development",
+      "difficulty": "medium",
+      "estimatedTime": "5",
+      "description": "TDD flips the traditional write-then-test workflow.",
+      "prompt": "In the TDD Red-Green-Refactor cycle, what does the 'Red' phase mean?",
+      "answer": ["write a failing test", "test fails", "failing test"],
+      "hint": "Red is the colour test runners show for a failing test.",
+      "explanation": "In TDD: Red = write a failing test for the feature that doesn't exist yet; Green = write minimal code to make it pass; Refactor = clean up without breaking tests."
+    },
+    {
+      "id": "test-006",
+      "version": "2.0",
+      "title": "Snapshot Testing",
+      "difficulty": "medium",
+      "estimatedTime": "6",
+      "description": "Snapshot tests catch unintended UI or output changes automatically.",
+      "prompt": "In Jest, which matcher captures the output of a component or function and compares it to a saved snapshot on subsequent runs?",
+      "answer": ["toMatchSnapshot", ".toMatchSnapshot()", "toMatchSnapshot()"],
+      "hint": "It literally matches to a snapshot.",
+      "explanation": "`expect(output).toMatchSnapshot()` serialises the value and saves it. Future runs compare against the saved file, failing if anything changed unexpectedly."
+    },
+    {
+      "id": "test-007",
+      "version": "2.0",
+      "title": "Property-Based Testing",
+      "difficulty": "hard",
+      "estimatedTime": "10",
+      "description": "Property-based testing generates hundreds of random inputs automatically.",
+      "prompt": "What is the core idea behind property-based testing (e.g. using fast-check or Hypothesis)?",
+      "answer": ["generate random inputs to verify invariants", "auto-generate test cases", "test properties with random data"],
+      "hint": "Instead of hand-crafting examples, you describe what should always be true.",
+      "explanation": "Property-based testing defines properties (invariants) that must hold for all inputs, then generates random data to try to falsify them — finding edge cases you'd never think to write manually."
+    }
+  ]
+}

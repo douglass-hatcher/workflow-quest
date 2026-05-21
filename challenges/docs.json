@@ -1,0 +1,76 @@
+{
+  "challenges": [
+    {
+      "id": "docs-001",
+      "version": "2.0",
+      "title": "README Structure",
+      "difficulty": "easy",
+      "estimatedTime": "3",
+      "description": "A well-structured README is the front door of any project.",
+      "prompt": "What badge format (inline Markdown image) is commonly used to show a project's CI build status in a README?",
+      "answer": ["![build status]", "[![build status]", "![CI]"],
+      "hint": "It's a Markdown image link pointing to a badge service.",
+      "explanation": "Build status badges use Markdown image syntax `![label](url)` pointing to a CI service URL that returns an SVG badge image."
+    },
+    {
+      "id": "docs-002",
+      "version": "2.0",
+      "title": "JSDoc Return Tag",
+      "difficulty": "easy",
+      "estimatedTime": "3",
+      "description": "JSDoc annotations make code self-documenting and power IDE intellisense.",
+      "prompt": "Which JSDoc tag documents a function's return value and its type?",
+      "answer": ["@returns", "@return"],
+      "hint": "It starts with '@' and describes what the function gives back.",
+      "explanation": "Both `@returns` and `@return` are valid. `@returns {type} description` documents the function's return type and meaning."
+    },
+    {
+      "id": "docs-003",
+      "version": "2.0",
+      "title": "Changelog Format",
+      "difficulty": "medium",
+      "estimatedTime": "5",
+      "description": "Keep a Changelog is the most widely adopted changelog standard.",
+      "prompt": "According to the Keep a Changelog convention, what section heading captures changes that have been committed but not yet released?",
+      "answer": ["[Unreleased]", "Unreleased"],
+      "hint": "Think about what comes before an actual version number.",
+      "explanation": "The `[Unreleased]` section sits at the top of CHANGELOG.md and collects all merged but not-yet-released changes, following the keepachangelog.com standard."
+    },
+    {
+      "id": "docs-004",
+      "version": "2.0",
+      "title": "ADR Purpose",
+      "difficulty": "medium",
+      "estimatedTime": "5",
+      "description": "Architectural Decision Records capture the 'why' behind important choices.",
+      "prompt": "What is the primary purpose of an ADR (Architectural Decision Record)?",
+      "answer": ["document architectural decisions", "record why decisions were made", "capture design decisions"],
+      "hint": "It's about preserving the reasoning, not just the outcome.",
+      "explanation": "ADRs document significant architectural decisions along with their context and consequences, creating a decision log that future team members can consult."
+    },
+    {
+      "id": "docs-005",
+      "version": "2.0",
+      "title": "Semantic Versioning",
+      "difficulty": "easy",
+      "estimatedTime": "4",
+      "description": "SemVer gives version numbers a clear, universal meaning.",
+      "prompt": "In Semantic Versioning (SemVer), which number increments for a backwards-incompatible API change?",
+      "answer": ["major", "major version", "first number"],
+      "hint": "It's the leftmost of the three numbers.",
+      "explanation": "SemVer uses MAJOR.MINOR.PATCH. The MAJOR version increments for breaking changes, MINOR for new backwards-compatible features, and PATCH for bug fixes."
+    },
+    {
+      "id": "docs-006",
+      "version": "2.0",
+      "title": "OpenAPI Specification",
+      "difficulty": "hard",
+      "estimatedTime": "8",
+      "description": "OpenAPI is the industry standard for describing REST APIs.",
+      "prompt": "In an OpenAPI 3.x specification file, which top-level key holds the reusable schemas, parameters, and responses that can be referenced elsewhere?",
+      "answer": ["components", "components:"],
+      "hint": "It's one word — think 'reusable building blocks'.",
+      "explanation": "The `components:` section in OpenAPI 3.x holds reusable definitions (schemas, responses, parameters, examples) that are referenced via `$ref` throughout the spec."
+    }
+  ]
+}

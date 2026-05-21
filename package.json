@@ -1,0 +1,19 @@
+{
+  "name": "workflow-quest",
+  "version": "2.0.0",
+  "description": "An interactive CLI quest game for learning modern dev workflows.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "quest": "node index.js --mode quest",
+    "micro": "node index.js --mode micro",
+    "blueprint": "node index.js --mode blueprint",
+    "test": "node index.js --validate"
+  },
+  "keywords": ["cli", "game", "workflow", "learning", "devtools"],
+  "author": "Workflow Quest Contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
